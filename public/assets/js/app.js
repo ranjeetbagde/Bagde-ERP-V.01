@@ -32,6 +32,8 @@ document.addEventListener('DOMContentLoaded', function () {
     initNotifications();
     initQuickCreate();
     initFlashToasts();
+    initNumberInputWheelGuard();
+    initFormSubmitGuard();
 });
 
 /** Sidebar toggle for mobile/desktop */
@@ -79,7 +81,7 @@ function initTheme() {
 
 /** Auto-dismiss alerts */
 function initAlerts() {
-    document.querySelectorAll('.alert-dismissible').forEach(function (alert) {
+    document.querySelectorAll('.alert-dismissible:not(.migration-upgrade-banner)').forEach(function (alert) {
         setTimeout(function () {
             alert.style.opacity = '0';
             setTimeout(function () { alert.remove(); }, 300);
@@ -202,8 +204,70 @@ function formatINR(amount) {
 function handleGlobalSearch(e) {
     if (e.key === 'Enter') {
         const q = e.target.value.trim();
-        if (q) window.location.href = routeUrl('search', 'q=' + encodeURIComponent(q));
+        if (!q) return;
+        if (isAccountingPage()) {
+            const page = getAccountingPageRoute();
+            window.location.href = routeUrl(page, 'q=' + encodeURIComponent(q) + '&period=custom&page=1');
+            return;
+        }
+        if (isReportsPage()) {
+            const page = getReportsPageRoute();
+            const params = new URLSearchParams(window.location.search);
+            const keep = ['date', 'week_start', 'week_end', 'month', 'year', 'from', 'to', 'customer_id', 'status', 'period'];
+            let query = 'q=' + encodeURIComponent(q) + '&page=1';
+            keep.forEach(function (key) {
+                const val = params.get(key);
+                if (val) {
+                    query += '&' + encodeURIComponent(key) + '=' + encodeURIComponent(val);
+                }
+            });
+            window.location.href = routeUrl(page, query);
+            return;
+        }
+        window.location.href = routeUrl('search', 'q=' + encodeURIComponent(q));
     }
+}
+
+function isAccountingPage() {
+    const path = window.location.pathname || '';
+    if (path.includes('/accounting')) {
+        return true;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const urlParam = params.get('url') || '';
+    return urlParam.startsWith('accounting');
+}
+
+function getAccountingPageRoute() {
+    const path = window.location.pathname || '';
+    const match = path.match(/\/accounting(?:\/([\w-]+))?/);
+    if (match) {
+        return match[1] ? 'accounting/' + match[1] : 'accounting';
+    }
+    const params = new URLSearchParams(window.location.search);
+    const urlParam = (params.get('url') || 'accounting').replace(/^\//, '');
+    return urlParam.split('?')[0];
+}
+
+function isReportsPage() {
+    const path = window.location.pathname || '';
+    if (path.includes('/reports')) {
+        return true;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const urlParam = params.get('url') || '';
+    return urlParam.startsWith('reports');
+}
+
+function getReportsPageRoute() {
+    const path = window.location.pathname || '';
+    const match = path.match(/\/reports(?:\/([\w-]+))?/);
+    if (match) {
+        return match[1] ? 'reports/' + match[1] : 'reports';
+    }
+    const params = new URLSearchParams(window.location.search);
+    const urlParam = (params.get('url') || 'reports').replace(/^\//, '');
+    return urlParam.split('?')[0];
 }
 
 /** Load order details when order selected in trip form */
@@ -363,8 +427,76 @@ function showToast(message, type) {
 
 /** Convert flash alerts to toasts */
 function initFlashToasts() {
-    document.querySelectorAll('.alert-dismissible').forEach(function (alert) {
+    document.querySelectorAll('.alert-dismissible:not(.migration-upgrade-banner)').forEach(function (alert) {
         const type = alert.classList.contains('alert-danger') ? 'error' : (alert.classList.contains('alert-warning') ? 'warning' : 'success');
         showToast(alert.textContent.trim(), type);
     });
 }
+
+/** Prevent accidental number input changes via mouse wheel scrolling */
+function initNumberInputWheelGuard() {
+    document.addEventListener('wheel', function (e) {
+        if (document.activeElement && document.activeElement.type === 'number') {
+            document.activeElement.blur();
+        }
+    }, { passive: true });
+}
+
+/** Prevent duplicate form submissions and add loading state to submit buttons */
+function initFormSubmitGuard() {
+    document.addEventListener('submit', function (e) {
+        const form = e.target;
+        if (!form || form.tagName !== 'FORM') return;
+
+        // Skip GET forms
+        const method = (form.getAttribute('method') || 'GET').toUpperCase();
+        if (method === 'GET') return;
+
+        // If form is already submitting, block repeat submission
+        if (form.dataset.submitting === 'true') {
+            e.preventDefault();
+            return false;
+        }
+
+        // Check HTML5 validity
+        if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+            return;
+        }
+
+        // Mark as submitting
+        form.dataset.submitting = 'true';
+
+        // Add loading state to the submit button
+        const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+        if (submitBtn) {
+            submitBtn.dataset.originalHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.75';
+            submitBtn.style.pointerEvents = 'none';
+            if (submitBtn.tagName === 'BUTTON') {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Processing…';
+            }
+        }
+
+        // Safety fallback: if navigation doesn't occur within 10 seconds, re-enable
+        setTimeout(function () {
+            form.dataset.submitting = 'false';
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.style.pointerEvents = '';
+                if (submitBtn.dataset.originalHtml) {
+                    submitBtn.innerHTML = submitBtn.dataset.originalHtml;
+                }
+            }
+        }, 10000);
+    });
+}
+
+
+
+window.fmtAmt = function (v) {
+  var n = Math.round((parseFloat(v) || 0) * 100) / 100;
+  if (Math.abs(n - Math.round(n)) < 0.0001) return String(Math.round(n));
+  return n.toFixed(2).replace(/0$/, '');
+};

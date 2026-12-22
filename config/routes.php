@@ -41,6 +41,8 @@ $router->post('orders/{id}/increase', 'OrderController@increase', ['auth']);
 $router->post('orders/{id}/cancel', 'OrderController@cancel', ['auth']);
 $router->post('orders/{id}/close', 'OrderController@close', ['auth']);
 $router->post('orders/{id}/generate-invoice', 'OrderController@generateInvoice', ['auth']);
+$router->get('orders/{id}/pickup', 'OrderController@pickup', ['auth']);
+$router->post('orders/{id}/pickup/store', 'OrderController@pickupStore', ['auth']);
 $router->get('orders/{id}', 'OrderController@show', ['auth']);
 $router->get('api/orders/by-customer/{customerId}', 'OrderController@byCustomer', ['auth']);
 $router->get('api/orders/{id}/trip-prefill', 'OrderController@tripPrefill', ['auth']);
@@ -52,6 +54,9 @@ $router->get('trips/create', 'TripController@create', ['auth']);
 $router->post('trips/store', 'TripController@store', ['auth']);
 $router->get('trips/{id}/edit', 'TripController@edit', ['auth']);
 $router->post('trips/{id}/update', 'TripController@update', ['auth']);
+$router->get('trips/{id}/labour-payment', 'TripController@labourPaymentForm', ['auth']);
+$router->post('trips/{id}/labour-payment', 'TripController@labourPaymentStore', ['auth']);
+$router->post('trips/{id}/labour-payment/reverse', 'TripController@labourPaymentReverse', ['auth']);
 $router->post('trips/{id}/complete', 'TripController@complete', ['auth']);
 $router->post('trips/{id}/delete', 'TripController@delete', ['auth']);
 $router->get('trips/{id}', 'TripController@show', ['auth']);
@@ -66,6 +71,7 @@ $router->get('labours/payment', 'LabourController@paymentForm', ['auth']);
 $router->post('labours/payment/calculate', 'LabourController@calculatePayment', ['auth']);
 $router->post('labours/payment/store', 'LabourController@storePayment', ['auth']);
 $router->get('labours/payment/{id}/receipt', 'LabourController@paymentReceipt', ['auth']);
+$router->get('labours/payment/{id}/pdf', 'LabourController@paymentPdf', ['auth']);
 $router->post('labours/{id}/activate', 'LabourController@activate', ['auth']);
 $router->post('labours/{id}/deactivate', 'LabourController@deactivate', ['auth']);
 $router->get('labours/{id}/ledger', 'LabourController@ledger', ['auth']);
@@ -82,6 +88,7 @@ $router->post('drivers/advance/store', 'DriverController@storeAdvance', ['auth']
 $router->get('drivers/payment', 'DriverController@paymentForm', ['auth']);
 $router->post('drivers/payment/store', 'DriverController@storePayment', ['auth']);
 $router->get('drivers/payment/{id}/receipt', 'DriverController@paymentReceipt', ['auth']);
+$router->get('drivers/payment/{id}/pdf', 'DriverController@paymentPdf', ['auth']);
 $router->get('drivers/{id}/ledger', 'DriverController@ledger', ['auth']);
 $router->get('drivers/{id}/edit', 'DriverController@edit', ['auth']);
 $router->post('drivers/{id}/update', 'DriverController@update', ['auth']);
@@ -127,7 +134,6 @@ $router->get('challans', 'ChallanController@index', ['auth']);
 $router->get('challans/create', 'ChallanController@create', ['auth']);
 $router->get('challans/preview/{tripId}', 'ChallanController@preview', ['auth']);
 $router->post('challans/generate/{tripId}', 'ChallanController@generate', ['auth']);
-$router->post('challans/store', 'ChallanController@store', ['auth']);
 $router->get('challans/{id}/pdf', 'ChallanController@pdf', ['auth']);
 $router->get('challans/{id}/print', 'ChallanController@printView', ['auth']);
 $router->get('challans/{id}', 'ChallanController@show', ['auth']);
@@ -144,6 +150,7 @@ $router->post('invoices/{id}/payment', 'InvoiceController@storePayment', ['auth'
 $router->get('invoices/{id}/pdf', 'InvoiceController@pdf', ['auth']);
 $router->get('invoices/{id}/print', 'InvoiceController@printView', ['auth']);
 $router->get('invoices/{id}', 'InvoiceController@show', ['auth']);
+$router->get('api/invoices/by-customer/{customerId}', 'InvoiceController@byCustomer', ['auth']);
 $router->get('api/invoices/trips/{customerId}', 'InvoiceController@tripsByCustomer', ['auth']);
 
 // Customer Payments
@@ -151,13 +158,39 @@ $router->get('payments', 'PaymentController@index', ['auth']);
 $router->get('payments/create', 'PaymentController@create', ['auth']);
 $router->post('payments/store', 'PaymentController@store', ['auth']);
 $router->get('payments/{id}', 'PaymentController@show', ['auth']);
+$router->get('payments/{id}/print', 'PaymentController@printView', ['auth']);
+$router->get('payments/{id}/pdf', 'PaymentController@pdf', ['auth']);
 
 // Accounting
+$router->get('accounting', 'AccountingController@index', ['auth']);
+$router->get('accounting/income', 'AccountingController@income', ['auth']);
+$router->get('accounting/expenses', 'AccountingController@expenses', ['auth']);
 $router->get('accounting/cash-book', 'AccountingController@cashBook', ['auth']);
 $router->get('accounting/bank-book', 'AccountingController@bankBook', ['auth']);
 $router->get('accounting/day-book', 'AccountingController@dayBook', ['auth']);
-$router->get('accounting/income', 'AccountingController@income', ['auth']);
+$router->get('accounting/customer-ledger', 'AccountingController@customerLedger', ['auth']);
+$router->get('accounting/supplier-ledger', 'AccountingController@supplierLedger', ['auth']);
+$router->get('accounting/outstanding', 'AccountingController@outstanding', ['auth']);
+$router->get('accounting/advances', 'AccountingController@advances', ['auth']);
+$router->get('accounting/invoice-payments', 'AccountingController@invoicePayments', ['auth']);
 $router->get('accounting/reconciliation', 'AccountingController@reconciliation', ['auth']);
+$router->get('accounting/financial-reconciliation', 'AccountingController@financialReconciliation', ['auth']);
+$router->get('accounting/audit-log', 'AccountingController@auditLog', ['auth']);
+$router->get('accounting/corrections', 'AccountingCorrectionController@index', ['auth']);
+$router->get('accounting/corrections/report', 'AccountingCorrectionController@report', ['auth']);
+$router->get('accounting/corrections/report/export', 'AccountingCorrectionController@exportReport', ['auth']);
+$router->get('accounting/corrections/lock', 'AccountingCorrectionController@lock', ['auth']);
+$router->post('accounting/corrections/lock/store', 'AccountingCorrectionController@lockStore', ['auth']);
+$router->get('accounting/corrections/{type}/{id}/edit', 'AccountingCorrectionController@edit', ['auth']);
+$router->post('accounting/corrections/{type}/{id}/update', 'AccountingCorrectionController@update', ['auth']);
+$router->post('accounting/corrections/{type}/{id}/reverse', 'AccountingCorrectionController@reverse', ['auth']);
+$router->post('accounting/corrections/{type}/{id}/delete', 'AccountingCorrectionController@delete', ['auth']);
+$router->get('accounting/corrections/{type}/{id}', 'AccountingCorrectionController@show', ['auth']);
+$router->get('accounting/customer-repair', 'CustomerAccountingRepairController@index', ['auth']);
+$router->post('accounting/customer-repair/apply', 'CustomerAccountingRepairController@apply', ['auth']);
+$router->get('accounting/payment-integrity', 'PaymentIntegrityController@index', ['auth']);
+$router->post('accounting/payment-integrity/repair', 'PaymentIntegrityController@repair', ['auth']);
+$router->get('accounting/export/{page}', 'AccountingController@export', ['auth']);
 $router->get('reports/reconciliation', 'AccountingController@reconciliation', ['auth']);
 
 // Reports
@@ -176,6 +209,11 @@ $router->get('reports/expense', 'ReportController@expense', ['auth']);
 $router->get('reports/diesel', 'ReportController@diesel', ['auth']);
 $router->get('reports/profit', 'ReportController@profit', ['auth']);
 $router->get('reports/outstanding', 'ReportController@outstanding', ['auth']);
+$router->get('reports/company-delivery', 'ReportController@companyDeliveryOrders', ['auth']);
+$router->get('reports/customer-pickup', 'ReportController@customerPickupOrders', ['auth']);
+$router->get('reports/pickup-register', 'ReportController@pickupRegister', ['auth']);
+$router->get('reports/pending-pickup', 'ReportController@pendingPickups', ['auth']);
+$router->get('reports/completed-pickup', 'ReportController@completedPickups', ['auth']);
 $router->get('reports/export/{type}', 'ReportController@export', ['auth']);
 
 // Documents — literal routes before {id} patterns
@@ -207,6 +245,12 @@ $router->post('backup/restore', 'BackupController@restore', ['auth']);
 // Activity Log
 $router->get('activity-log', 'SettingsController@activityLog', ['auth']);
 $router->get('settings/activity-log', 'SettingsController@activityLog', ['auth']);
+
+// Database migrations & system health (admin)
+$router->get('settings/migrations', 'MigrationController@index', ['auth']);
+$router->post('settings/migrations/apply', 'MigrationController@apply', ['auth']);
+$router->post('settings/migrations/apply-all', 'MigrationController@applyAll', ['auth']);
+$router->get('settings/health', 'MigrationController@health', ['auth']);
 
 // API endpoints
 $router->get('api/dashboard/stats', 'DashboardController@stats', ['auth']);

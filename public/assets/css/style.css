@@ -2,15 +2,15 @@
  * Bagde ERP — Main Stylesheet Entry
  * Modular design system — import order matters
  */
-@import url('variables.css');
-@import url('layout.css');
-@import url('sidebar.css');
-@import url('navbar.css');
-@import url('cards.css');
-@import url('tables.css');
-@import url('forms.css');
-@import url('utilities.css');
-@import url('components.css');
-@import url('dashboard.css');
-@import url('responsive.css');
-@import url('dark-mode.css');
+@import url('variables.css?v=20261221-restore2');
+@import url('layout.css?v=20261221-restore2');
+@import url('sidebar.css?v=20261221-restore2');
+@import url('navbar.css?v=20261221-restore2');
+@import url('cards.css?v=20261221-restore2');
+@import url('tables.css?v=20261221-restore2');
+@import url('forms.css?v=20261221-restore2');
+@import url('utilities.css?v=20261221-restore2');
+@import url('components.css?v=20261221-restore2');
+@import url('dashboard.css?v=20261221-restore2');
+@import url('responsive.css?v=20261221-restore2');
+@import url('dark-mode.css?v=20261221-restore2');

@@ -42,7 +42,7 @@ def trace_headers(resp: requests.Response, label: str) -> None:
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--base", default="https://bagdeenterprises.in")
+    p.add_argument("--base", default="https://erp.bagdeenterprises.in")
     p.add_argument("--email")
     p.add_argument("--password")
     p.add_argument("--order-id", type=int)

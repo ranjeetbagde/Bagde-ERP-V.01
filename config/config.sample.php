@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 define('APP_NAME', 'Bagde ERP');
 define('APP_TAGLINE', 'Building Material & Transport Management System');
-define('APP_VERSION', '1.0');
+define('APP_VERSION', '1.1');
 define('APP_RELEASE', 'Stable');
 define('APP_BUILD', '20260729');
 define('APP_RELEASE_DATE', '2026-07-29');
@@ -22,10 +22,12 @@ define('PDF_AUTHOR', 'Bagde Enterprises');
 define('PDF_CREATOR', 'Bagde ERP');
 define('PDF_PRODUCER', 'Bagde ERP PDF Engine');
 define('APP_URL', 'http://localhost/BagdeERP');
-// Production examples:
-//   Subfolder:  https://bagdeenterprises.in/erp
-//   Domain root: https://bagdeenterprises.in
-// APP_URL must match the exact public URL path (no trailing slash).
+// Production ERP subdomain (recommended):
+//   define('APP_URL', 'https://erp.bagdeenterprises.in');
+//   define('APP_TRUSTED_HOSTS', 'erp.bagdeenterprises.in');
+// Legacy subfolder install (deprecated — migrate to subdomain):
+//   define('APP_URL', 'https://bagdeenterprises.in/erp');
+// APP_URL must match the exact public ERP URL (no trailing slash).
 // Optional override; leave empty to auto-detect subfolder from the request.
 define('APP_BASE_PATH', '');
 define('APP_TIMEZONE', 'Asia/Kolkata');
@@ -63,6 +65,9 @@ define('ITEMS_PER_PAGE', 25);
 
 // Invoice preview debugging (REQUEST_URI, $_GET, exceptions on page)
 define('DEBUG', false);
+
+// Log all PHP errors to storage/logs/php-errors.log (see bootstrap_error_logging())
+define('LOG_PHP_ERRORS', true);
 
 // Financial year start month (April = 4)
 define('FY_START_MONTH', 4);

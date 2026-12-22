@@ -37,6 +37,8 @@ return [
     'OrderController@byCustomer' => 'orders.view',
     'OrderController@tripPrefill' => 'orders.view',
     'OrderController@invoicePreview' => 'invoices.create',
+    'OrderController@pickup'       => 'orders.view',
+    'OrderController@pickupStore'    => 'orders.edit',
 
     // Trips
     'TripController@index'  => 'trips.view',
@@ -45,6 +47,9 @@ return [
     'TripController@show'   => 'trips.view',
     'TripController@edit'   => 'trips.edit',
     'TripController@update' => 'trips.edit',
+    'TripController@labourPaymentForm'    => 'trips.edit',
+    'TripController@labourPaymentStore'   => 'trips.edit',
+    'TripController@labourPaymentReverse' => 'trips.edit',
     'TripController@complete' => 'trips.create',
     'TripController@delete' => 'trips.delete',
 
@@ -64,6 +69,7 @@ return [
     'LabourController@calculatePayment' => 'labours.payment',
     'LabourController@storePayment'   => 'labours.payment',
     'LabourController@paymentReceipt' => 'labours.view',
+    'LabourController@paymentPdf'     => 'labours.view',
     'LabourController@apiList'        => 'labours.view',
 
     // Drivers
@@ -79,6 +85,7 @@ return [
     'DriverController@paymentForm' => 'drivers.payment',
     'DriverController@storePayment' => 'drivers.payment',
     'DriverController@paymentReceipt' => 'drivers.view',
+    'DriverController@paymentPdf'     => 'drivers.view',
     'DriverController@apiList'        => 'drivers.view',
 
     // Vehicles
@@ -97,6 +104,8 @@ return [
     'PaymentController@create' => 'payments.create',
     'PaymentController@store'  => 'payments.create',
     'PaymentController@show'   => 'payments.view',
+    'PaymentController@printView' => 'payments.view',
+    'PaymentController@pdf'    => 'payments.view',
 
     // Invoices
     'InvoiceController@index'  => 'invoices.view',
@@ -111,13 +120,13 @@ return [
     'InvoiceController@pdf'    => 'invoices.view',
     'InvoiceController@printView' => 'invoices.view',
     'InvoiceController@tripsByCustomer' => 'invoices.view',
+    'InvoiceController@byCustomer' => 'invoices.view',
 
     // Challans
     'ChallanController@index'  => 'challans.view',
     'ChallanController@create' => 'challans.create',
     'ChallanController@preview' => 'challans.create',
     'ChallanController@generate' => 'challans.create',
-    'ChallanController@store'  => 'challans.create',
     'ChallanController@show'   => 'challans.view',
     'ChallanController@pdf'    => 'challans.view',
     'ChallanController@printView' => 'challans.view',
@@ -147,10 +156,39 @@ return [
     'ExpenseController@delete' => 'expenses.delete',
 
     // Accounting
-    'AccountingController@cashBook' => 'accounting.view',
-    'AccountingController@bankBook' => 'accounting.view',
-    'AccountingController@dayBook'  => 'accounting.view',
-    'AccountingController@income'   => 'accounting.view',
+    'AccountingController@index'           => 'accounting.view',
+    'AccountingController@income'          => 'accounting.view',
+    'AccountingController@expenses'        => 'accounting.view',
+    'AccountingController@cashBook'        => 'accounting.view',
+    'AccountingController@bankBook'        => 'accounting.view',
+    'AccountingController@dayBook'         => 'accounting.view',
+    'AccountingController@customerLedger'  => 'accounting.view',
+    'AccountingController@supplierLedger'  => 'accounting.view',
+    'AccountingController@outstanding'     => 'accounting.view',
+    'AccountingController@advances'      => 'accounting.view',
+    'AccountingController@invoicePayments' => 'accounting.view',
+    'AccountingController@reconciliation'  => 'accounting.view',
+    'AccountingController@financialReconciliation' => 'accounting.corrections.view',
+    'AccountingController@auditLog'        => 'accounting.view',
+    'AccountingController@export'          => 'reports.export',
+
+    // Accounting Corrections — Super Admin (admin role) only
+    'AccountingCorrectionController@index'       => 'accounting.corrections.view',
+    'AccountingCorrectionController@show'        => 'accounting.corrections.view',
+    'AccountingCorrectionController@report'      => 'accounting.corrections.view',
+    'AccountingCorrectionController@exportReport'=> 'accounting.corrections.view',
+    'AccountingCorrectionController@edit'        => 'accounting.corrections.edit',
+    'AccountingCorrectionController@update'      => 'accounting.corrections.edit',
+    'AccountingCorrectionController@reverse'     => 'accounting.corrections.reverse',
+    'AccountingCorrectionController@delete'      => 'accounting.corrections.delete',
+    'AccountingCorrectionController@lock'        => 'accounting.corrections.edit',
+    'AccountingCorrectionController@lockStore'   => 'accounting.corrections.edit',
+
+    'PaymentIntegrityController@index'  => 'accounting.corrections.view',
+    'PaymentIntegrityController@repair' => 'accounting.corrections.edit',
+
+    'CustomerAccountingRepairController@index' => 'accounting.corrections.view',
+    'CustomerAccountingRepairController@apply' => 'accounting.corrections.edit',
 
     // Reports
     'ReportController@index'       => 'reports.view',
@@ -168,6 +206,11 @@ return [
     'ReportController@diesel'      => 'reports.view',
     'ReportController@profit'      => 'reports.view',
     'ReportController@outstanding' => 'reports.view',
+    'ReportController@companyDeliveryOrders' => 'reports.view',
+    'ReportController@customerPickupOrders' => 'reports.view',
+    'ReportController@pickupRegister'      => 'reports.view',
+    'ReportController@pendingPickups'      => 'reports.view',
+    'ReportController@completedPickups'    => 'reports.view',
     'ReportController@export'      => 'reports.export',
 
     // Documents & Search
@@ -192,4 +235,8 @@ return [
     'BackupController@create'   => 'backup.create',
     'BackupController@download' => 'backup.view',
     'BackupController@restore'  => 'backup.restore',
+    'MigrationController@index'    => 'settings.users',
+    'MigrationController@apply'    => 'settings.users',
+    'MigrationController@applyAll' => 'settings.users',
+    'MigrationController@health'   => 'settings.users',
 ];

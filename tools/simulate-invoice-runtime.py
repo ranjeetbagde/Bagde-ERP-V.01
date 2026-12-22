@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import quote, urlencode, urlparse, parse_qs, urlunparse
 
-APP_URL = "https://bagdeenterprises.in/erp"
+APP_URL = "https://erp.bagdeenterprises.in"
 USE_PRETTY_URLS = False
 
 RESERVED = {

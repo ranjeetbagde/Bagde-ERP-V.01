@@ -117,6 +117,7 @@ CREATE TABLE IF NOT EXISTS `customer_ledger` (
     `debit` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `credit` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `balance` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+    `status` ENUM('active','reversed','deleted') NOT NULL DEFAULT 'active',
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX `idx_cl_customer` (`customer_id`),
     INDEX `idx_cl_date` (`transaction_date`),
@@ -129,10 +130,15 @@ CREATE TABLE IF NOT EXISTS `customer_payments` (
     `customer_id` INT UNSIGNED NOT NULL,
     `order_id` INT UNSIGNED DEFAULT NULL,
     `invoice_id` INT UNSIGNED DEFAULT NULL,
+    `payment_type` ENUM('advance','invoice','general') NOT NULL DEFAULT 'general',
     `payment_date` DATE NOT NULL,
     `amount` DECIMAL(15,2) NOT NULL,
+    `status` ENUM('active','reversed','corrected') NOT NULL DEFAULT 'active',
     `payment_mode` ENUM('cash','upi','bank','cheque') NOT NULL DEFAULT 'cash',
     `reference_no` VARCHAR(50) DEFAULT NULL,
+    `transaction_reference` VARCHAR(100) DEFAULT NULL,
+    `bank_reference` VARCHAR(100) DEFAULT NULL,
+    `gateway_reference` VARCHAR(100) DEFAULT NULL,
     `bank_name` VARCHAR(100) DEFAULT NULL,
     `cheque_no` VARCHAR(30) DEFAULT NULL,
     `cheque_date` DATE DEFAULT NULL,
@@ -144,6 +150,7 @@ CREATE TABLE IF NOT EXISTS `customer_payments` (
     INDEX `idx_cp_customer` (`customer_id`),
     INDEX `idx_cp_date` (`payment_date`),
     INDEX `idx_cp_invoice` (`invoice_id`),
+    INDEX `idx_cp_type` (`payment_type`),
     FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -222,6 +229,12 @@ CREATE TABLE IF NOT EXISTS `orders` (
     `amount_received` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `balance_amount` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `status` ENUM('running','completed','cancelled') NOT NULL DEFAULT 'running',
+    `delivery_type` ENUM('company_delivery','customer_pickup') NOT NULL DEFAULT 'company_delivery',
+    `pickup_date` DATE DEFAULT NULL,
+    `pickup_time` TIME DEFAULT NULL,
+    `received_by` VARCHAR(100) DEFAULT NULL,
+    `pickup_vehicle_no` VARCHAR(30) DEFAULT NULL,
+    `pickup_remarks` TEXT DEFAULT NULL,
     `remarks` TEXT,
     `created_by` INT UNSIGNED DEFAULT NULL,
     `created_at` DATETIME NOT NULL,
@@ -621,6 +634,9 @@ CREATE TABLE IF NOT EXISTS `invoices` (
     `invoice_date` DATE NOT NULL,
     `customer_id` INT UNSIGNED NOT NULL,
     `order_id` INT UNSIGNED DEFAULT NULL,
+    `active_order_key` INT UNSIGNED GENERATED ALWAYS AS (
+        CASE WHEN `deleted_at` IS NULL AND `order_id` IS NOT NULL THEN `order_id` ELSE NULL END
+    ) STORED,
     `subtotal` DECIMAL(15,2) NOT NULL,
     `discount` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `cgst_amount` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
@@ -637,6 +653,7 @@ CREATE TABLE IF NOT EXISTS `invoices` (
     `deleted_at` DATETIME DEFAULT NULL,
     INDEX `idx_inv_customer` (`customer_id`),
     INDEX `idx_inv_date` (`invoice_date`),
+    INDEX `idx_invoices_active_order` (`active_order_key`),
     FOREIGN KEY (`customer_id`) REFERENCES `customers`(`id`),
     FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -670,6 +687,7 @@ CREATE TABLE IF NOT EXISTS `cash_book` (
     `receipt` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `payment` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `balance` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+    `status` ENUM('active','reversed','deleted') NOT NULL DEFAULT 'active',
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX `idx_cb_date` (`transaction_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -684,8 +702,28 @@ CREATE TABLE IF NOT EXISTS `bank_book` (
     `deposit` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `withdrawal` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
     `balance` DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+    `status` ENUM('active','reversed','deleted') NOT NULL DEFAULT 'active',
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX `idx_bb_date` (`transaction_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `accounting_corrections` (
+    `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `ledger_type` ENUM('customer','cash','bank','system') NOT NULL,
+    `ledger_id` INT UNSIGNED NOT NULL DEFAULT 0,
+    `action` ENUM('edit','delete','reverse','lock','unlock') NOT NULL,
+    `old_data` JSON DEFAULT NULL,
+    `new_data` JSON DEFAULT NULL,
+    `reason` VARCHAR(500) NOT NULL,
+    `performed_by` INT UNSIGNED NOT NULL,
+    `performed_at` DATETIME NOT NULL,
+    `ip_address` VARCHAR(45) DEFAULT NULL,
+    `user_agent` VARCHAR(255) DEFAULT NULL,
+    INDEX `idx_ac_ledger` (`ledger_type`, `ledger_id`),
+    INDEX `idx_ac_action` (`action`),
+    INDEX `idx_ac_date` (`performed_at`),
+    INDEX `idx_ac_user` (`performed_by`),
+    FOREIGN KEY (`performed_by`) REFERENCES `users`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =====================================================

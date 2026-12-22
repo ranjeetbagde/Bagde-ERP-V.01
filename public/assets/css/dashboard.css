@@ -6,20 +6,22 @@
 }
 
 .dashboard-kpi-section {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
 .dashboard-charts-row {
-    margin-top: 8px;
+    margin-top: 4px;
 }
 
 .dashboard-widget-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
 }
 
-.chart-widget canvas { max-height: 260px; }
+.chart-widget canvas {
+    max-height: 160px !important;
+}
 
 .dashboard-alert-card {
     border-left: 4px solid var(--danger);
@@ -27,4 +29,58 @@
 
 .dashboard-alert-card.warning {
     border-left-color: var(--brand-orange);
+}
+
+.dashboard-widget-grid .data-table-toolbar,
+.dashboard-kpi-section ~ .row .data-table-toolbar {
+    padding: 10px 14px;
+}
+
+.dashboard-widget-grid .data-table-wrap,
+.dashboard-kpi-section ~ .row .data-table-wrap {
+    margin-bottom: 16px;
+    border-radius: var(--radius-sm);
+}
+
+.dashboard-widget-grid .data-table-wrap .list-group-item,
+.dashboard-kpi-section ~ .row .data-table-wrap .list-group-item {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+}
+
+
+/* Dashboard restore fixes 21 Dec 2026 - original design, only defect fixes.
+   Rows fill full width (auto-fill left 4-card rows at ~70% and 8-card rows 6+2),
+   labels wrap instead of cutting, highlight cards match the rest, sidebar compact. */
+.kpi-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.kpi-grid--half { grid-template-columns: repeat(3, 1fr); }
+.dashboard-split > .col-lg-6 { display: flex; flex-direction: column; }
+.dashboard-split .kpi-grid { flex: 1; grid-auto-rows: 1fr; }
+.kpi-card__label {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.25;
+    flex: 1;
+    min-width: 0;
+}
+.kpi-card__icon { width: 28px; height: 28px; min-width: 28px; font-size: 12px; }
+.kpi-card__value { white-space: normal; overflow: visible; text-overflow: clip; }
+.kpi-card--highlight {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.kpi-card--highlight .kpi-card__value { color: var(--text-primary); font-weight: 700; }
+.empty-state { padding: 18px 14px !important; }
+/* Sidebar: compact so all items fit / scroll cleanly */
+.sidebar { overflow-y: auto; }
+.sidebar-brand { padding: 4px 14px; min-height: 0; }
+.sidebar-brand .brand-logo { height: 32px; }
+.sidebar-nav { padding: 4px 0 16px; }
+.nav-section-title { padding: 8px 20px 2px; line-height: 1.2; }
+.nav-item a { padding: 5px 16px; margin: 1px 10px; font-size: 0.8125rem; line-height: 1.25; }
+@media (max-width: 768px) {
+    .kpi-grid--4, .kpi-grid--half { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-split .kpi-grid { flex: none; }
 }

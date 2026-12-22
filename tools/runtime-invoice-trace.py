@@ -124,7 +124,7 @@ def trace_session(base: str, email: str, password: str, order_id: int | None) ->
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--base", default="https://bagdeenterprises.in/erp")
+    p.add_argument("--base", default="https://erp.bagdeenterprises.in")
     p.add_argument("--email", default="admin@bagdeerp.com")
     p.add_argument("--password", default="admin123")
     p.add_argument("--order-id", type=int, default=None)

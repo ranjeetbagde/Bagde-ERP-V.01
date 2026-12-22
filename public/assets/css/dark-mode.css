@@ -1,21 +1,90 @@
 /**
- * Bagde ERP — Dark Mode (Future)
+ * Bagde ERP — Dark Mode Support
  */
 [data-theme="dark"] {
-    --bg-body: #0f172a;
-    --bg-card: #1e293b;
-    --gray-50: #1e293b;
-    --gray-100: #334155;
-    --gray-200: #475569;
+    --bg-body: #0b1120;
+    --bg-card: #151f32;
+    --gray-50: #1a263d;
+    --gray-100: #243350;
+    --gray-200: #334466;
+    --gray-300: #475a80;
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
-    --border-color: #334155;
+    --border-color: #243350;
     --primary-50: rgba(59, 130, 246, 0.15);
+    --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.25);
 }
 
 [data-theme="dark"] .top-navbar,
 [data-theme="dark"] .card,
 [data-theme="dark"] .data-table-wrap {
     box-shadow: none;
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .data-table thead th,
+[data-theme="dark"] .table thead th {
+    background: #111a2d;
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .data-table-footer {
+    background: #111a2d;
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .status-tabs {
+    background: #111a2d;
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .status-tabs a.active {
+    background: var(--bg-card);
+    color: var(--primary-light);
+    box-shadow: none;
+}
+
+[data-theme="dark"] .kpi-card--highlight {
+    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .kpi-card--highlight .kpi-card__value {
+    color: var(--brand-orange-light);
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .quick-create-menu,
+[data-theme="dark"] .notif-dropdown {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .quick-create-menu a {
+    color: var(--text-primary);
 }

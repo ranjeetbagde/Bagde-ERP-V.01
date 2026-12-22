@@ -225,7 +225,7 @@ declare(strict_types=1);
 
 define('APP_NAME', 'Bagde ERP');
 define('APP_TAGLINE', 'Building Material & Transport Management System');
-define('APP_VERSION', '1.0');
+define('APP_VERSION', '1.1');
 define('APP_RELEASE', 'Stable');
 define('APP_BUILD', '20260729');
 define('APP_RELEASE_DATE', '2026-07-29');
@@ -297,8 +297,8 @@ $allPassed = !in_array(false, array_column($requirements, 'pass'), true);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Install Bagde ERP</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="../public/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../public/assets/vendor/fontawesome/css/all.min.css" rel="stylesheet">
     <style>
         :root { --primary: #1e3a5f; --accent: #f97316; --bg: #f0f4f8; }
         body { background: var(--bg); font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -376,7 +376,7 @@ $allPassed = !in_array(false, array_column($requirements, 'pass'), true);
                 <div class="mb-3">
                     <label class="form-label">Application URL</label>
                     <input type="url" name="app_url" class="form-control" value="<?= htmlspecialchars(detectInstallAppUrl()) ?>" required>
-                    <small class="text-muted">Must include subfolder if installed in one (e.g. https://bagdeenterprises.in/erp)</small>
+                    <small class="text-muted">Production ERP: https://erp.bagdeenterprises.in (no trailing slash). Legacy subfolder: https://bagdeenterprises.in/erp</small>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Database Host</label>

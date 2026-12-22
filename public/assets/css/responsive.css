@@ -1,48 +1,14 @@
 /**
- * Bagde ERP — Responsive
+ * Bagde ERP — Responsive & Viewport Layout
  */
-@media (max-width: 1200px) {
-    .page-content { padding: 20px; }
-    .search-box input { width: 180px; }
-    .search-box input:focus { width: 220px; }
-}
 
-@media (max-width: 992px) {
-    .sidebar { transform: translateX(-100%); }
-    .sidebar.show { transform: translateX(0); }
-    .main-content { margin-left: 0 !important; }
-    .quick-actions { display: block; }
-    .page-content { padding-bottom: 88px; }
-    .navbar-date { display: none; }
-    .search-box { display: none; }
-    .btn-quick-create span { display: none; }
-}
+/* Prevent horizontal overflow and awkward currency wrapping */
+.app-wrapper, body { overflow-x: hidden; }
+.data-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-responsive { -webkit-overflow-scrolling: touch; }
+.text-end, .money, .currency, [data-money] { white-space: nowrap; }
 
-@media (max-width: 768px) {
-    .page-content { padding: 16px; }
-    .top-navbar { padding: 0 16px; }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .data-table-toolbar { flex-direction: column; align-items: stretch; }
-    .filter-panel { flex-direction: column; }
-    .hero-card__grid { grid-template-columns: repeat(2, 1fr); }
-    .progress-hero__stats { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 576px) {
-    .kpi-grid { grid-template-columns: 1fr; }
-    .stat-card { flex-direction: row; }
-    .page-header { flex-direction: column; }
-    .user-info { display: none !important; }
-    .quick-bar { flex-direction: column; }
-    .quick-bar__btn { width: 100%; justify-content: center; }
-}
-
-@media print {
-    .sidebar, .top-navbar, .quick-actions, .no-print, .toast-container { display: none !important; }
-    .main-content { margin-left: 0 !important; }
-    .page-content { padding: 0; max-width: none; }
-}
-
+/* Quick Actions Mobile Bottom Bar (hidden on desktop) */
 .quick-actions {
     display: none;
     position: fixed;
@@ -68,10 +34,13 @@
     color: var(--text-secondary);
     text-decoration: none;
     padding: 4px 6px;
+    transition: var(--transition);
 }
 
+.quick-action-btn:hover { color: var(--primary); }
 .quick-action-btn i { font-size: 1.25rem; color: var(--primary); }
 
+/* Login Page Layout */
 .login-page {
     min-height: 100vh;
     display: flex;
@@ -111,6 +80,39 @@
 
 .login-tagline { color: var(--text-muted); font-size: 0.875rem; margin: 0; }
 
+.login-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.login-submit {
+    width: 100%;
+    justify-content: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+.form-check-input {
+    margin-top: 0;
+    float: none;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
 .erp-login-footer {
     text-align: center;
     color: rgba(255, 255, 255, 0.85);
@@ -120,3 +122,58 @@
 .erp-login-footer p { margin: 0 0 4px; }
 .erp-login-footer__version { font-weight: 600; }
 .erp-login-footer__credit { opacity: 0.9; }
+
+/* ─── Breakpoints ─── */
+
+@media (max-width: 1200px) {
+    .page-content { padding: 20px; }
+    .search-box input { width: 180px; }
+    .search-box input:focus { width: 220px; }
+}
+
+@media (max-width: 992px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.show { transform: translateX(0); }
+    .main-content { margin-left: 0 !important; }
+    .quick-actions { display: block; }
+    .page-content { padding-bottom: 88px; }
+    .navbar-date { display: none; }
+    .search-box { display: none; }
+    .btn-quick-create span { display: none; }
+}
+
+@media (max-width: 768px) {
+    .page-content { padding: 16px; }
+    .top-navbar { padding: 0 16px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .data-table-toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
+    .data-table-toolbar__search { min-width: 100%; }
+    .filter-panel { flex-direction: column; }
+    .hero-card__grid { grid-template-columns: repeat(2, 1fr); }
+    .progress-hero__stats { grid-template-columns: repeat(2, 1fr); }
+    .action-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+    .action-bar .filters { width: 100%; }
+    .action-bar .filters form { width: 100%; flex-wrap: wrap; }
+    .modal-dialog { margin: 12px auto; max-width: calc(100% - 24px); }
+}
+
+@media (max-width: 576px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-card { flex-direction: row; }
+    .page-header { flex-direction: column; align-items: stretch; gap: 12px; }
+    .page-header .btn { width: 100%; justify-content: center; }
+    .user-info { display: none !important; }
+    .quick-bar { flex-direction: column; }
+    .quick-bar__btn { width: 100%; justify-content: center; }
+    .form-actions { flex-direction: column; align-items: stretch; }
+    .form-actions .btn { width: 100%; justify-content: center; }
+    .action-bar .filters form input,
+    .action-bar .filters form select,
+    .action-bar .filters form button { width: 100% !important; max-width: none !important; }
+}
+
+@media print {
+    .sidebar, .top-navbar, .quick-actions, .no-print, .toast-container { display: none !important; }
+    .main-content { margin-left: 0 !important; }
+    .page-content { padding: 0; max-width: none; }
+}

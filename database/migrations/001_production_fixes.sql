@@ -3,7 +3,7 @@
 
 -- Billing policy & inventory settings
 INSERT INTO `settings` (`setting_key`, `setting_value`, `setting_group`) VALUES
-('billing_policy', 'order', 'accounting'),
+('billing_policy', 'invoice', 'accounting'),
 ('inventory_enabled', '0', 'accounting'),
 ('cgst_rate', '9', 'tax'),
 ('sgst_rate', '9', 'tax'),

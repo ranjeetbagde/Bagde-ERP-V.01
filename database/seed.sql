@@ -114,7 +114,7 @@ INSERT INTO `settings` (`setting_key`, `setting_value`, `setting_group`) VALUES
 ('challan_prefix', 'DC-', 'numbering'),
 ('cash_in_hand', '0', 'accounting'),
 ('bank_balance', '0', 'accounting'),
-('billing_policy', 'order', 'accounting'),
+('billing_policy', 'invoice', 'accounting'),
 ('inventory_enabled', '0', 'accounting'),
 ('cgst_rate', '9', 'tax'),
 ('sgst_rate', '9', 'tax'),

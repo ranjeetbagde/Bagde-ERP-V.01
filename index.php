@@ -40,33 +40,48 @@ if (!file_exists(CONFIG_PATH . '/installed.lock')) {
 require_once CONFIG_PATH . '/config.php';
 require_once APP_PATH . '/Helpers/functions.php';
 
+bootstrap_error_logging();
+
 if (!defined('INVOICE_LIVE_TRACE')) {
     define('INVOICE_LIVE_TRACE', true);
 }
 
 set_exception_handler(static function (Throwable $e): void {
-    error_log('[BagdeERP] ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    $logLine = '[BagdeERP] Uncaught ' . get_class($e) . ': ' . $e->getMessage()
+        . ' in ' . $e->getFile() . ':' . $e->getLine();
+    error_log($logLine);
+    error_log($e->getTraceAsString());
+
     if (!headers_sent()) {
         http_response_code(500);
     }
+    $message = (defined('DEBUG') && DEBUG)
+        ? $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ')'
+        : 'An unexpected error occurred. Please try again.';
     if (class_exists('View')) {
         View::render('errors/500', [
             'pageTitle' => 'Server Error',
-            'message'   => 'An unexpected error occurred. Please try again.',
+            'message'   => $message,
         ], 'main');
     } else {
-        echo 'An unexpected error occurred. Please try again.';
+        echo $message;
     }
     exit;
 });
 
+set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
+    if (!(error_reporting() & $severity)) {
+        return false;
+    }
+    error_log("[BagdeERP] PHP {$severity} {$message} in {$file}:{$line}");
+    return false;
+});
+
 Session::start();
 
+MigrationService::onStartup();
+
 RequestTrace::enableIfRequested();
-if (defined('INVOICE_LIVE_TRACE') && INVOICE_LIVE_TRACE) {
-    $_GET['debug_trace'] = '1';
-    RequestTrace::enableIfRequested();
-}
 RequestTrace::logRequestContext();
 
 $router = new Router();

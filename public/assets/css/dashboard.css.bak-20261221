@@ -1,0 +1,50 @@
+/**
+ * Bagde ERP — Dashboard Specific
+ */
+.dashboard-greeting {
+    margin-bottom: 4px;
+}
+
+.dashboard-kpi-section {
+    margin-bottom: 12px;
+}
+
+.dashboard-charts-row {
+    margin-top: 4px;
+}
+
+.dashboard-widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.chart-widget canvas {
+    max-height: 160px !important;
+}
+
+.dashboard-alert-card {
+    border-left: 4px solid var(--danger);
+}
+
+.dashboard-alert-card.warning {
+    border-left-color: var(--brand-orange);
+}
+
+.dashboard-widget-grid .data-table-toolbar,
+.dashboard-kpi-section ~ .row .data-table-toolbar {
+    padding: 10px 14px;
+}
+
+.dashboard-widget-grid .data-table-wrap,
+.dashboard-kpi-section ~ .row .data-table-wrap {
+    margin-bottom: 16px;
+    border-radius: var(--radius-sm);
+}
+
+.dashboard-widget-grid .data-table-wrap .list-group-item,
+.dashboard-kpi-section ~ .row .data-table-wrap .list-group-item {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+}
+

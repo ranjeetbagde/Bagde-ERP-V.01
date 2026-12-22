@@ -2,6 +2,11 @@
     RewriteEngine On
     RewriteBase /
 
+    # Force HTTPS (skip when already HTTPS or behind SSL-terminating proxy)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     # Block direct web access to application internals and installer
     RewriteRule ^(?:app|config|database|storage|vendor|install)(?:/|$) - [F,L]
 
@@ -23,6 +28,10 @@
     RewriteEngine On
     RewriteBase /
 
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     RewriteRule ^(?:app|config|database|storage|vendor|install)(?:/|$) - [F,L]
     RewriteRule ^uploads/company/(.*)$ public/uploads/company/$1 [L]
     RewriteRule ^uploads(?:/|$) - [F,L]
@@ -40,6 +49,14 @@
     Header set X-Frame-Options "SAMEORIGIN"
     Header set X-XSS-Protection "1; mode=block"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Icon/webfont MIME types (Font Awesome woff2/ttf)
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+    AddType font/ttf .ttf
+    AddType application/vnd.ms-fontobject .eot
 </IfModule>
 
 # Disable directory listing

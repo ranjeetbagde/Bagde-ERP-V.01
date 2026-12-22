@@ -1,0 +1,17 @@
+# Secrets / local config
+.env
+config/config.php
+config/installed.lock
+
+# Runtime data
+storage/
+public/uploads/documents/
+backups*/
+*.log
+*.sql.gz
+*.tgz
+*.zip
+
+# Dependencies / tooling
+vendor/
+node_modules/
